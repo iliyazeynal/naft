@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- 1. Meta Tags (اصلی برای سئو) -->
+    <title>سامانه مدیریت تعهدات نفتی | نرم‌افزار پیگیری قراردادهای نفت و گاز</title>
+    <meta name="description" content="سامانه هوشمند مدیریت تعهدات نفتی. پنل جامع برای ثبت، پیگیری و مدیریت قراردادهای صادرات نفت خام، میعانات گازی و تعهدات پتروشیمی. افزایش بهره‌وری و شفافیت مالی.">
+    <meta name="keywords" content="مدیریت تعهدات نفتی, نرم‌افزار نفت, قراردادهای نفتی, پیگیری تعهدات, صادرات نفت خام, سامانه جامع نفتی, نفت پارس">
+    <meta name="author" content="تیم توسعه نفت پارس">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://www.yourwebsite.com/" />
+
+    <!-- 2. Open Graph (برای نمایش در سوشال مدیا) -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="سامانه مدیریت تعهدات نفتی | ورود">
+    <meta property="og:description" content="داشبورد مدیریتی پیشرفته برای صنعت نفت و گاز ایران. ثبت تعهدات و گزارش‌گیری لحظه‌ای.">
+    <meta property="og:image" content="https://picsum.photos/seed/oilseo/1200/630">
+    <meta property="og:url" content="https://www.yourwebsite.com/">
+    <meta property="og:locale" content="fa_IR">
+
+    <!-- 3. Schema.org (ساختار داده‌ای JSON-LD - بسیار مهم برای سئو نرم‌افزار) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "سامانه مدیریت تعهدات نفتی",
+      "operatingSystem": "Web Browser",
+      "applicationCategory": "BusinessApplication",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "description": "سامانه تحت وب برای مدیریت تعهدات شرکت‌های نفتی و پتروشیمی با قابلیت گزارش‌گیری و تحلیل داده‌ها."
+    }
+    </script>
+
+    <!-- فونت و استایل‌ها -->
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.rtl.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #34495e;
+            --accent-color: #d35400;
+            --light-bg: #f4f6f9;
+        }
+
+        body {
+            font-family: 'Vazirmatn', sans-serif;
+            background-color: var(--light-bg);
+            overflow-x: hidden;
+        }
+
+        /* استایل‌های صفحه لاگین (Landing Page Style) */
+        #login-section {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--primary-color) 0%, #1a252f 100%);
+            position: relative;
+            z-index: 10;
+        }
+
+        .login-card {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+            padding: 2.5rem;
+            width: 100%;
+            max-width: 420px;
+            text-align: center;
+        }
+
+        /* استایل‌های داشبورد */
+        #dashboard-section {
+            display: none;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            height: 100vh;
+            background-color: var(--primary-color);
+            color: white;
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: 260px;
+            padding-top: 1.5rem;
+            transition: all 0.3s ease;
+            z-index: 1000;
+            box-shadow: -5px 0 15px rgba(0,0,0,0.1);
+        }
+
+        .sidebar-brand {
+            font-size: 1.5rem;
+            font-weight: bold;
+            text-align: center;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            margin-bottom: 1.5rem;
+            color: var(--accent-color);
+        }
+
+        .nav-link {
+            color: rgba(255,255,255,0.8);
+            margin: 0.3rem 1.2rem;
+            border-radius: 8px;
+            padding: 12px 15px;
+            cursor: pointer;
+            transition: 0.2s;
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            background-color: var(--accent-color);
+            color: white;
+            transform: translateX(-5px);
+        }
+
+        .nav-link i {
+            margin-left: 12px;
+            width: 20px;
+            text-align: center;
+        }
+
+        .main-content {
+            margin-right: 260px;
+            padding: 2rem;
+            transition: all 0.3s ease;
+        }
+
+        /* کارت‌های آمار */
+        .stat-card {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.03);
+            border-right: 5px solid var(--accent-color);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+        }
+
+        .stat-icon {
+            font-size: 2.2rem;
+            color: var(--primary-color);
+            opacity: 0.4;
+        }
+
+        .content-card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.03);
+            padding: 2rem;
+            margin-top: 2rem;
+        }
+
+        /* وضعیت‌ها */
+        .status-badge {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+        .status-active { background-color: #d1e7dd; color: #0f5132; }
+        .status-pending { background-color: #fff3cd; color: #664d03; }
+        .status-closed { background-color: #e2e3e5; color: #41464b; }
+
+        /* اعلان */
+        #custom-toast {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 9999;
+            display: none;
+            min-width: 320px;
+        }
+
+        /* ریسپانسیو */
+        @media (max-width: 768px) {
+            .sidebar { margin-right: -260px; }
+            .sidebar.active { margin-right: 0; }
+            .main-content { margin-right: 0; }
+            .overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 900; }
+            .overlay.active { display: block; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Toast Notification -->
+    <div id="custom-toast" class="toast align-items-center text-white bg-success border-0" role="alert" aria-live="assertive" aria-atomic="true">
+        <div class="d-flex">
+            <div class="toast-body" id="toast-message"></div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+    </div>
+
+    <!-- ================= صفحـه ورود (بخش عمومی ایندکس می‌شود) ================= -->
+    <section id="login-section">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-5 col-md-7">
+                    <article class="login-card">
+                        <header class="mb-4">
+                            <div class="login-icon mb-3">
+                                <i class="fa-solid fa-oil-well fa-3x" style="color: var(--accent-color);"></i>
+                            </div>
+                            <!-- H1 برای سئو صفحه لاگین -->
+                            <h1 class="h3 fw-bold mb-2">سامانه مدیریت تعهدات</h1>
+                            <p class="text-muted small">ورود امن به پنل قراردادهای نفتی</p>
+                        </header>
+                        
+                        <form id="login-form">
+                            <div class="mb-3 text-start">
+                                <label for="username" class="form-label fw-bold small">نام کاربری</label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-light"><i class="fa fa-user text-secondary"></i></span>
+                                    <input type="text" class="form-control" id="username" placeholder="admin" required aria-label="نام کاربری">
+                                </div>
+                            </div>
+                            <div class="mb-4 text-start">
+                                <label for="password" class="form-label fw-bold small">رمز عبور</label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-light"><i class="fa fa-lock text-secondary"></i></span>
+                                    <input type="password" class="form-control" id="password" placeholder="••••" required aria-label="رمز عبور">
+                                </div>
+                            </div>
+                            <button type="submit" class="btn btn-dark w-100 py-2 fw-bold rounded-pill">
+                                ورود به حساب کاربری <i class="fa fa-arrow-left me-2"></i>
+                            </button>
+                        </form>
+                        
+                        <footer class="mt-4 pt-3 border-top text-muted small">
+                            <p>© 1403 سامانه مدیریت تعهدات نفتی</p>
+                        </footer>
+                    </article>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= داشبورد (بخش خصوصی) ================= -->
+    <main id="dashboard-section">
+        <div class="overlay" id="sidebar-overlay"></div>
+
+        <!-- سایدبار (Navigation) -->
+        <nav class="sidebar" id="sidebar" aria-label="منوی اصلی">
+            <div class="sidebar-brand">
+                <i class="fa-solid fa-droplet ms-2"></i> نفت پارس
+            </div>
+            <div class="text-center mb-4 px-3">
+                <img src="https://picsum.photos/seed/manager/100/100" class="rounded-circle border border-3 border-white shadow" alt="تصویر پروفایل مدیر" width="80" height="80" loading="lazy">
+                <div class="mt-2 fw-bold small text-white-50">مدیر ارشد سیستم</div>
+            </div>
+            <ul class="nav flex-column px-2">
+                <li class="nav-item">
+                    <a class="nav-link active" data-target="home-view" aria-current="page">
+                        <i class="fa fa-home"></i> داشبورد
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" data-target="commitments-view">
+                        <i class="fa fa-file-contract"></i> لیست تعهدات
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" data-target="add-view">
+                        <i class="fa fa-plus-circle"></i> ثبت تعهد جدید
+                    </a>
+                </li>
+                <li class="nav-item mt-5">
+                    <a class="nav-link text-danger" id="logout-btn">
+                        <i class="fa fa-sign-out-alt"></i> خروج از سیستم
+                    </a>
+                </li>
+            </ul>
+        </nav>
+
+        <!-- محتوای اصلی -->
+        <div class="main-content">
+            <!-- هدر بالا -->
+            <header class="d-flex justify-content-between align-items-center mb-4 bg-white p-3 rounded shadow-sm">
+                <button class="btn btn-outline-secondary d-md-none" id="sidebar-toggle" aria-label="باز کردن منو">
+                    <i class="fa fa-bars"></i>
+                </button>
+                <h2 class="h5 m-0 fw-bold text-secondary">پنل مدیریت تعهدات نفتی</h2>
+                <div class="dropdown">
+                    <button class="btn btn-light dropdown-toggle btn-sm" type="button" data-bs-toggle="dropdown">
+                        <i class="fa fa-user-circle me-1"></i> مدیریتی
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end shadow">
+                        <li><a class="dropdown-item" href="#">پروفایل من</a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-item text-danger" href="#" id="header-logout">خروج</a></li>
+                    </ul>
+                </div>
+            </header>
+
+            <!-- نمای داشبورد (آمار) -->
+            <div id="home-view" class="view-section">
+                <div class="row g-4">
+                    <div class="col-md-4">
+                        <div class="stat-card d-flex justify-content-between align-items-center">
+                            <div>
+                                <h6 class="text-muted mb-1">کل تعهدات فعال</h6>
+                                <h3 class="fw-bold mb-0" id="total-commitments-count">0</h3>
+                            </div>
+                            <div class="stat-icon"><i class="fa fa-clipboard-list"></i></div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="stat-card d-flex justify-content-between align-items-center">
+                            <div>
+                                <h6 class="text-muted mb-1">حجم نفت خام (هزار بشکه)</h6>
+                                <h3 class="fw-bold mb-0" id="total-volume">0</h3>
+                            </div>
+                            <div class="stat-icon"><i class="fa-solid fa-jar"></i></div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="stat-card d-flex justify-content-between align-items-center">
+                            <div>
+                                <h6 class="text-muted mb-1">ارزش مالی (میلیارد ریال)</h6>
+                                <h3 class="fw-bold text-success mb-0" id="total-value">0</h3>
+                            </div>
+                            <div class="stat-icon"><i class="fa fa-coins"></i></div>
+                        </div>
+                    </div>
+                </div>
+
+                <section class="content-card">
+                    <h5 class="fw-bold mb-3 border-bottom pb-2">آخرین گزارش‌ها و فعالیت‌ها</h5>
+                    <div class="alert alert-info border-0 bg-info bg-opacity-10">
+                        <i class="fa fa-info-circle me-2"></i>
+                        سیستم در حال حاضر هیچ فعالیت اخیر ثبت شده‌ای ندارد. لطفاً برای ثبت تعهد جدید به منوی مراجعه کنید.
+                    </div>
+                </section>
+            </div>
+
+            <!-- نمای لیست تعهدات -->
+            <div id="commitments-view" class="view-section" style="display:none;">
+                <section class="content-card">
+                    <div class="row mb-4 align-items-center">
+                        <div class="col-md-6">
+                            <h5 class="fw-bold">لیست کامل تعهدات</h5>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="search-input" class="visually-hidden">جستجو</label>
+                            <input type="text" id="search-input" class="form-control" placeholder="جستجو بر اساس نام شرکت یا شماره قرارداد...">
+                        </div>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle" summary="جدول لیست تعهدات نفتی">
+                            <thead class="table-light">
+                                <tr>
+                                    <th scope="col">شماره قرارداد</th>
+                                    <th scope="col">نام شرکت طرف قرارداد</th>
+                                    <th scope="col">حجم (بشکه)</th>
+                                    <th scope="col">تاریخ سررسید</th>
+                                    <th scope="col">وضعیت</th>
+                                    <th scope="col">عملیات</th>
+                                </tr>
+                            </thead>
+                            <tbody id="commitments-table-body">
+                                <!-- جاوااسکریپت ردیف‌ها را اینجا قرار می‌دهد -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+
+            <!-- نمای ثبت تعهد جدید -->
+            <div id="add-view" class="view-section" style="display:none;">
+                <section class="content-card col-lg-10 mx-auto">
+                    <header class="mb-4 border-bottom pb-2">
+                        <h5 class="fw-bold">فرم ثبت تعهد نفتی جدید</h5>
+                        <p class="text-muted small mb-0">لطفاً اطلاعات دقیق قرارداد را وارد کنید.</p>
+                    </header>
+                    <form id="add-commitment-form">
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label for="company-name" class="form-label">نام شرکت طرف قرارداد</label>
+                                <input type="text" class="form-control" id="company-name" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="contract-id" class="form-label">شماره قرارداد</label>
+                                <input type="text" class="form-control" id="contract-id" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="volume" class="form-label">حجم تعهد (بشکه)</label>
+                                <input type="number" class="form-control" id="volume" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="value" class="form-label">ارزش قرارداد (تومان)</label>
+                                <input type="number" class="form-control" id="value" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="due-date" class="form-label">تاریخ سررسید</label>
+                                <input type="date" class="form-control" id="due-date" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="contract-type" class="form-label">نوع قرارداد</label>
+                                <select class="form-select" id="contract-type">
+                                    <option value="نفت خام">نفت خام</option>
+                                    <option value="میعانات گازی">میعانات گازی</option>
+                                    <option value="پتروشیمی">پتروشیمی</option>
+                                </select>
+                            </div>
+                            <div class="col-12 text-end mt-4">
+                                <button type="submit" class="btn btn-success px-5">
+                                    <i class="fa fa-check me-2"></i> ثبت نهایی تعهد
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </section>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Scripts -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        $(document).ready(function() {
+            
+            // داده‌های اولیه (محتوای داخلی - برای سئو مهم نیست چون پشت لاگین است)
+            let commitments = [
+                { id: 'N-1001', company: 'پتروشیمی خلیج فارس', volume: 50000, value: 1500, date: '1403/02/15', status: 'active' },
+                { id: 'N-1002', company: 'شرکت ملی پالایش و پخش', volume: 120000, value: 3600, date: '1403/01/20', status: 'pending' },
+                { id: 'N-1003', company: 'پالایشگاه بندرعباس', volume: 30000, value: 900, date: '1402/12/10', status: 'closed' }
+            ];
+
+            // --- مدیریت لاگین ---
+            $('#login-form').on('submit', function(e) {
+                e.preventDefault();
+                const user = $('#username').val();
+                const pass = $('#password').val();
+
+                if(user && pass) {
+                    const btn = $(this).find('button');
+                    const originalText = btn.html();
+                    btn.prop('disabled', true).html('<i class="fa fa-spinner fa-spin"></i> در حال احراز هویت...');
+
+                    setTimeout(() => {
+                        $('#login-section').fadeOut(300, function() {
+                            $('#dashboard-section').fadeIn(300);
+                            renderTable();
+                            updateStats();
+                        });
+                        showToast('ورود به سیستم با موفقیت انجام شد', 'success');
+                    }, 1000);
+                } else {
+                    showToast('لطفاً نام کاربری و رمز عبور را وارد نمایید', 'danger');
+                }
+            });
+
+            // --- مدیریت خروج ---
+            $('#logout-btn, #header-logout').on('click', function(e) {
+                e.preventDefault();
+                $('#dashboard-section').fadeOut(300, function() {
+                    $('#login-section').fadeIn(300);
+                    $('#login-form button').prop('disabled', false).html('ورود به حساب کاربری <i class="fa fa-arrow-left me-2"></i>');
+                    $('#username').val('');
+                    $('#password').val('');
+                });
+            });
+
+            // --- مدیریت نویگیشن ---
+            $('.nav-link[data-target]').on('click', function() {
+                const target = $(this).data('target');
+                $('.nav-link').removeClass('active');
+                $(this).addClass('active');
+                $('.view-section').hide();
+                $('#' + target).fadeIn(300);
+                
+                if ($(window).width() < 768) {
+                    $('.sidebar').removeClass('active');
+                    $('.overlay').removeClass('active');
+                }
+            });
+
+            // --- سایدبار موبایل ---
+            $('#sidebar-toggle').on('click', function() {
+                $('.sidebar').toggleClass('active');
+                $('.overlay').toggleClass('active');
+            });
+            $('#sidebar-overlay').on('click', function() {
+                $('.sidebar').removeClass('active');
+                $(this).removeClass('active');
+            });
+
+            // --- توابع CRUD ---
+            function renderTable(data = commitments) {
+                const tbody = $('#commitments-table-body');
+                tbody.empty();
+                if(data.length === 0) {
+                    tbody.html('<tr><td colspan="6" class="text-center py-4 text-muted">موردی یافت نشد</td></tr>');
+                    return;
+                }
+
+                data.forEach((item, index) => {
+                    let statusClass = '';
+                    let statusText = '';
+                    
+                    switch(item.status) {
+                        case 'active': statusClass = 'status-active'; statusText = 'فعال'; break;
+                        case 'pending': statusClass = 'status-pending'; statusText = 'در انتظار'; break;
+                        case 'closed': statusClass = 'status-closed'; statusText = 'بسته شده'; break;
+                    }
+
+                    const row = `
+                        <tr>
+                            <td>${item.id}</td>
+                            <td>${item.company}</td>
+                            <td>${item.volume.toLocaleString()}</td>
+                            <td>${item.date}</td>
+                            <td><span class="status-badge ${statusClass}">${statusText}</span></td>
+                            <td>
+                                <button class="btn btn-sm btn-danger delete-btn" data-index="${index}" aria-label="حذف">
+                                    <i class="fa fa-trash"></i>
+                                </button>
+                            </td>
+                        </tr>
+                    `;
+                    tbody.append(row);
+                });
+            }
+
+            function updateStats() {
+                const totalCount = commitments.length;
+                const totalVol = commitments.reduce((sum, item) => sum + Number(item.volume), 0);
+                const totalVal = commitments.reduce((sum, item) => sum + Number(item.value), 0);
+
+                $('#total-commitments-count').text(totalCount);
+                $('#total-volume').text(totalVol.toLocaleString());
+                $('#total-value').text(totalVal.toLocaleString());
+            }
+
+            $('#add-commitment-form').on('submit', function(e) {
+                e.preventDefault();
+                const newItem = {
+                    id: $('#contract-id').val(),
+                    company: $('#company-name').val(),
+                    volume: Number($('#volume').val()),
+                    value: Number($('#value').val()),
+                    date: $('#due-date').val(),
+                    status: 'pending'
+                };
+                commitments.unshift(newItem);
+                this.reset();
+                showToast('تعهد جدید با موفقیت در دیتابیس ثبت گردید', 'success');
+                $('.nav-link[data-target="commitments-view"]').click();
+                renderTable();
+                updateStats();
+            });
+
+            $(document).on('click', '.delete-btn', function() {
+                const index = $(this).data('index');
+                if(confirm('آیا مطمئن هستید که می‌خواهید این رکورد را حذف کنید؟')) {
+                    commitments.splice(index, 1);
+                    renderTable();
+                    updateStats();
+                    showToast('رکورد مورد نظر حذف شد', 'warning');
+                }
+            });
+
+            $('#search-input').on('keyup', function() {
+                const value = $(this).val().toLowerCase();
+                const filtered = commitments.filter(item => 
+                    item.company.toLowerCase().includes(value) || 
+                    item.id.toLowerCase().includes(value)
+                );
+                renderTable(filtered);
+            });
+
+            function showToast(message, type = 'success') {
+                const toastEl = $('#custom-toast');
+                const toastBody = $('#toast-message');
+                toastEl.removeClass('bg-success bg-danger bg-warning');
+                if(type === 'success') toastEl.addClass('bg-success');
+                else if(type === 'danger') toastEl.addClass('bg-danger');
+                else toastEl.addClass('bg-warning');
+                toastBody.text(message);
+                const bsToast = new bootstrap.Toast(toastEl);
+                bsToast.show();
+            }
+        });
+    </script>
+</body>
+</html>
